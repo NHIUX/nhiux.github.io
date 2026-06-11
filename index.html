@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nur Hafit Ikhwan — UI/UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:     #f2f0ec;
+  --white:  #ffffff;
+  --dark:   #141414;
+  --navy:   #1a1f3c;
+  --accent: #e8352a;
+  --muted:  #9a9590;
+  --border: rgba(0,0,0,0.08);
+  --sans:   'Plus Jakarta Sans', sans-serif;
+  --gap:    12px;
+  --r:      18px;
+}
+
+html, body {
+  height: 100%; overflow: hidden;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--dark);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: center;
+  padding: 16px 0;
+}
+.pill {
+  display: flex; gap: 2px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+.pill a {
+  text-decoration: none; font-size: 12px; font-weight: 600;
+  color: var(--muted); padding: 7px 18px; border-radius: 999px;
+  transition: all 0.2s; letter-spacing: 0.02em;
+}
+.pill a:hover { color: var(--dark); }
+.pill a.active { background: var(--dark); color: #fff; }
+
+/* ── BENTO GRID ── */
+.bento {
+  position: fixed; inset: 0;
+  padding: 68px var(--gap) var(--gap);
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr 180px;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: var(--gap);
+}
+
+/* ── CARD BASE ── */
+.card {
+  background: var(--white);
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
+.card.dark { background: var(--dark); color: #fff; border-color: transparent; }
+.card.accent { background: var(--accent); color: #fff; border-color: transparent; }
+.card.navy { background: var(--navy); color: #fff; border-color: transparent; }
+.card.bare { background: transparent; border-color: rgba(0,0,0,0.1); }
+
+/* CARD 1 — Photo (col 1, row 1-2) */
+.c-photo {
+  grid-column: 1; grid-row: 1 / 3;
+}
+.photo-inner {
+  width: 100%; height: 100%;
+  background: linear-gradient(170deg, #dedad4 0%, #c8c2b8 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: var(--muted); position: relative;
+  overflow: hidden;
+}
+.photo-inner::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(0,0,0,0.015) 10px, rgba(0,0,0,0.015) 11px);
+}
+.photo-inner span { position: relative; z-index: 1; letter-spacing: 0.05em; }
+
+/* CARD 2 — Name hero (col 2-3, row 1) */
+.c-name {
+  grid-column: 2 / 4; grid-row: 1;
+  padding: 28px 32px;
+  display: flex; flex-direction: column; justify-content: center;
+  overflow: hidden;
+}
+.c-name::before {
+  content: 'NHI';
+  position: absolute; right: -10px; top: -20px;
+  font-size: 130px; font-weight: 800; line-height: 1;
+  color: rgba(0,0,0,0.04); pointer-events: none;
+  letter-spacing: -0.05em;
+}
+.name-tag { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 10px; }
+.name-big { font-size: clamp(24px, 2.8vw, 42px); font-weight: 800; line-height: 1.05; color: var(--dark); margin-bottom: 6px; }
+.name-big em { font-style: normal; color: var(--accent); }
+.name-role { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+/* CARD 3 — Stats (col 4, row 1) */
+.c-stats {
+  grid-column: 4; grid-row: 1;
+  padding: 20px 16px;
+  display: flex; flex-direction: column; justify-content: space-around;
+}
+.stat-row { text-align: center; }
+.stat-num { font-size: 22px; font-weight: 800; color: var(--dark); line-height: 1; }
+.stat-lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.12em; margin-top: 2px; }
+.stat-div { height: 1px; background: var(--border); }
+
+/* CARD 4 — Bio (col 2, row 2) */
+.c-bio {
+  grid-column: 2; grid-row: 2;
+  padding: 22px 24px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.bio-text { font-size: 12.5px; line-height: 1.8; color: #4a4a4a; }
+.bio-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.bio-chip { background: var(--bg); border-radius: 999px; padding: 4px 12px; font-size: 10px; font-weight: 600; color: var(--dark); }
+
+/* CARD 5 — Skills (col 3, row 2) */
+.c-skills {
+  grid-column: 3; grid-row: 2;
+  padding: 18px 20px;
+}
+.c-label { font-size: 9px; font-weight: 800; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 14px; }
+.sk-item { margin-bottom: 10px; }
+.sk-head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.sk-name { font-size: 11px; font-weight: 600; color: var(--dark); }
+.sk-pct { font-size: 10px; font-weight: 700; color: var(--accent); }
+.sk-bar { height: 3px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+.sk-fill { height: 100%; background: var(--accent); border-radius: 99px; width: 0; transition: width 1s cubic-bezier(0.4,0,0.2,1); }
+
+/* CARD 6 — Photo bottom / handle (col 1, row 3) */
+.c-handle {
+  grid-column: 1; grid-row: 3;
+  padding: 16px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.handle-name { font-size: 14px; font-weight: 800; color: #fff; }
+.handle-loc { font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.handle-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.handle-tag { font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.08); border-radius: 999px; padding: 3px 8px; }
+.handle-btns { display: flex; flex-direction: column; gap: 5px; }
+.hbtn { background: rgba(255,255,255,0.12); border: none; border-radius: 8px; color: #fff; font-family: var(--sans); font-size: 10px; font-weight: 600; padding: 8px; cursor: pointer; transition: background 0.2s; text-align: center; }
+.hbtn:hover { background: rgba(255,255,255,0.2); }
+.hbtn.solid { background: #fff; color: var(--dark); }
+.hbtn.solid:hover { background: rgba(255,255,255,0.9); }
+
+/* CARD 7 — Experience (col 2-3, row 3) */
+.c-exp {
+  grid-column: 2 / 4; grid-row: 3;
+  padding: 18px 22px;
+}
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  height: calc(100% - 28px);
+}
+.exp-org { border-right: 1px solid var(--border); padding: 0 16px 0 0; }
+.exp-org:first-child { padding-left: 0; }
+.exp-org:last-child { border-right: none; padding-right: 0; padding-left: 16px; }
+.exp-org:not(:first-child):not(:last-child) { padding: 0 16px; }
+.org-name { font-size: 11px; font-weight: 800; color: var(--dark); margin-bottom: 8px; line-height: 1.2; }
+.org-active { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-left: 5px; vertical-align: middle; }
+.org-role { margin-bottom: 5px; }
+.org-year { font-size: 9px; font-weight: 700; color: var(--accent); }
+.org-title { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+/* CARD 8 — Tools (col 4, row 2-3) */
+.c-tools {
+  grid-column: 4; grid-row: 2 / 4;
+  padding: 18px 16px;
+  display: flex; flex-direction: column;
+}
+.tools-list { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.tool-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: 10px;
+  transition: background 0.2s; cursor: default;
+}
+.tool-row:hover { background: var(--bg); }
+.tool-ico { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: #fff; flex-shrink: 0; }
+.tool-name { font-size: 11px; font-weight: 600; color: var(--dark); }
+.tool-soon { opacity: 0.35; }
+
+/* CARD 9 — Note (col 4 or inline) — actually let's use col 4 row 3 replaced by tools spanning */
+/* Note is embedded into the name card background — instead let's put it as a postit */
+
+/* Note card embedded at bottom of bio → we keep it simple */
+
+/* ── TWEAKS ── */
+#tweaks-panel {
+  display: none; position: fixed; bottom: 20px; left: 20px; z-index: 999;
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px; width: 200px; flex-direction: column; gap: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+}
+#tweaks-panel h3 { font-size: 10px; letter-spacing: 0.18em; font-weight: 800; color: var(--accent); }
+.tw-row { display: flex; flex-direction: column; gap: 5px; }
+.tw-label { font-size: 10px; color: var(--muted); }
+.tw-color { width: 100%; height: 30px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; padding: 2px; background: none; }
+.tw-select { padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; font-family: var(--sans); font-size: 11px; background: var(--bg); color: var(--dark); width: 100%; outline: none; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="pill">
+    <a href="#">Home</a>
+    <a href="#" class="active">About</a>
+    <a href="#">Project</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- BENTO GRID -->
+<div class="bento">
+
+  <!-- Photo -->
+  <div class="card c-photo">
+    <div class="photo-inner">
+      <span>photo</span>
+    </div>
+  </div>
+
+  <!-- Name Hero -->
+  <div class="card c-name">
+    <div class="name-tag">UI/UX DESIGNER · CONTENT SPECIALIST</div>
+    <h1 class="name-big">Nur <em>Hafitsu</em><br>Ikhwan B.Sc.</h1>
+    <div class="name-role">Palembang, Indonesia · Fresh Graduate</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="card c-stats bare">
+    <div class="stat-row">
+      <div class="stat-num">3.4M</div>
+      <div class="stat-lbl">LIKES</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-row">
+      <div class="stat-num">1.2M</div>
+      <div class="stat-lbl">COMMENTS</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-row">
+      <div class="stat-num">3K</div>
+      <div class="stat-lbl">SHARES</div>
+    </div>
+  </div>
+
+  <!-- Handle / CTA -->
+  <div class="card c-handle dark">
+    <div>
+      <div class="handle-name">n.h.ikhwan ✓</div>
+      <div class="handle-loc">Palembang, Indonesia</div>
+    </div>
+    <div class="handle-tags">
+      <span class="handle-tag">#Pandaboy</span>
+      <span class="handle-tag">#FYP</span>
+      <span class="handle-tag">#2026</span>
+    </div>
+    <div class="handle-btns">
+      <button class="hbtn solid">View Projects</button>
+      <button class="hbtn">Download CV</button>
+    </div>
+  </div>
+
+  <!-- Bio -->
+  <div class="card c-bio">
+    <div>
+      <div class="c-label">ABOUT</div>
+      <p class="bio-text">Fresh graduate from Atmospheric &amp; Planetary Science with a heavy focus on <strong>user-centered design</strong> and community leadership. Skilled in Figma, video production, and visual storytelling — with a proven track record of leading creative organizations.</p>
+    </div>
+    <div class="bio-chips">
+      <span class="bio-chip">UI/UX Design</span>
+      <span class="bio-chip">Content Strategy</span>
+      <span class="bio-chip">Photography</span>
+      <span class="bio-chip">Leadership</span>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="card c-skills">
+    <div class="c-label">SKILLS</div>
+    <div class="sk-item"><div class="sk-head"><span class="sk-name">UX Research</span><span class="sk-pct">88%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="88"></div></div></div>
+    <div class="sk-item"><div class="sk-head"><span class="sk-name">UX Design</span><span class="sk-pct">85%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="85"></div></div></div>
+    <div class="sk-item"><div class="sk-head"><span class="sk-name">UI Design</span><span class="sk-pct">82%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="82"></div></div></div>
+    <div class="sk-item"><div class="sk-head"><span class="sk-name">Photography</span><span class="sk-pct">78%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="78"></div></div></div>
+    <div class="sk-item"><div class="sk-head"><span class="sk-name">Videography</span><span class="sk-pct">80%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="80"></div></div></div>
+
+    <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border)">
+      <div class="c-label">EDUCATION</div>
+      <div style="font-size:11px; font-weight:700; color:var(--dark); margin-bottom:2px">Sumatera Institute of Technology</div>
+      <div style="font-size:10px; color:var(--muted)">B.Sc · Atmospheric & Planetary Science</div>
+    </div>
+  </div>
+
+  <!-- Experience -->
+  <div class="card c-exp">
+    <div class="c-label">EXPERIENCE</div>
+    <div class="exp-grid">
+      <div class="exp-org">
+        <div class="org-name">UXiD Lampung <span class="org-active"></span></div>
+        <div class="org-role"><div class="org-year">2025–NOW</div><div class="org-title">Head of Event</div></div>
+        <div class="org-role"><div class="org-year">2024–2025</div><div class="org-title">Program Division</div></div>
+      </div>
+      <div class="exp-org">
+        <div class="org-name">FIM Bandar Lampung</div>
+        <div class="org-role"><div class="org-year">2023–2025</div><div class="org-title">Design Creative</div></div>
+      </div>
+      <div class="exp-org">
+        <div class="org-name">Aksara ITERA</div>
+        <div class="org-role"><div class="org-year">2020–2021</div><div class="org-title">Co Leader</div></div>
+        <div class="org-role"><div class="org-year">2018–2019</div><div class="org-title">Design Creative</div></div>
+      </div>
+      <div class="exp-org">
+        <div class="org-name">HIMASAKA</div>
+        <div class="org-role"><div class="org-year">2018–2020</div><div class="org-title">Design Creative</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tools -->
+  <div class="card c-tools">
+    <div class="c-label">TOOLBOX</div>
+    <div class="tools-list">
+      <div class="tool-row"><div class="tool-ico" style="background:#7c3aed">F</div><span class="tool-name">Figma</span></div>
+      <div class="tool-row"><div class="tool-ico" style="background:#e8352a">Lr</div><span class="tool-name">Lightroom</span></div>
+      <div class="tool-row"><div class="tool-ico" style="background:#1a6fe6">Pr</div><span class="tool-name">Premiere</span></div>
+      <div class="tool-row"><div class="tool-ico" style="background:#1a6fe6">Ps</div><span class="tool-name">Photoshop</span></div>
+      <div class="tool-row"><div class="tool-ico" style="background:#222">Bh</div><span class="tool-name">Behance</span></div>
+      <div class="tool-row"><div class="tool-ico" style="background:#f59e0b;color:#000">Cv</div><span class="tool-name">Canva</span></div>
+      <div class="tool-row tool-soon"><div class="tool-ico" style="background:#ccc">?</div><span class="tool-name">Coming soon</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TWEAKS -->
+<div id="tweaks-panel">
+  <h3>TWEAKS</h3>
+  <div class="tw-row">
+    <span class="tw-label">Accent color</span>
+    <input type="color" class="tw-color" id="tw-accent" value="#e8352a">
+  </div>
+  <div class="tw-row">
+    <span class="tw-label">Background</span>
+    <select class="tw-select" id="tw-bg">
+      <option value="warm">Warm</option>
+      <option value="pure">Pure White</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+  <div class="tw-row">
+    <span class="tw-label">Card radius</span>
+    <select class="tw-select" id="tw-radius">
+      <option value="18px">Rounded</option>
+      <option value="8px">Subtle</option>
+      <option value="4px">Sharp</option>
+    </select>
+  </div>
+</div>
+
+<script>
+// Skill bars
+setTimeout(() => {
+  document.querySelectorAll('.sk-fill').forEach(b => { b.style.width = b.dataset.pct + '%'; });
+}, 400);
+
+// Tweaks
+window.addEventListener('message', e => {
+  if (e.data.type === '__activate_edit_mode') document.getElementById('tweaks-panel').style.display = 'flex';
+  if (e.data.type === '__deactivate_edit_mode') document.getElementById('tweaks-panel').style.display = 'none';
+});
+window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+document.getElementById('tw-accent').addEventListener('input', e => {
+  document.documentElement.style.setProperty('--accent', e.target.value);
+});
+
+document.getElementById('tw-bg').addEventListener('change', e => {
+  const maps = {
+    warm: ['#f2f0ec','#ffffff','#141414','rgba(0,0,0,0.08)'],
+    pure: ['#f8f8f8','#ffffff','#111111','rgba(0,0,0,0.07)'],
+    dark: ['#111111','#1c1c1c','#efefeb','rgba(255,255,255,0.07)'],
+  };
+  const [bg,white,dark,border] = maps[e.target.value];
+  document.documentElement.style.setProperty('--bg', bg);
+  document.documentElement.style.setProperty('--white', white);
+  document.documentElement.style.setProperty('--dark', dark);
+  document.documentElement.style.setProperty('--border', border);
+});
+
+document.getElementById('tw-radius').addEventListener('change', e => {
+  document.documentElement.style.setProperty('--r', e.target.value);
+});
+</script>
+</body>
+</html>
